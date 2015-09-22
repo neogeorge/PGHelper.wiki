@@ -321,7 +321,7 @@ namespace FL.Helper
                         result += "未巳卯";
                         break;
                     case "313":
-                        result += "申酉戌";
+                        result += "申戌子";
                         break;
                     case "133":
                         result += "戌子寅";
