@@ -18,32 +18,33 @@ namespace FL.Helper
             string isActionStr = string.Empty;
             string detailPGKeyStr = string.Empty;
 
-            model.LabelMainPGKey += model.hfYu1;
-            model.LabelMainPGKey += model.hfYu2;
-            model.LabelMainPGKey += model.hfYu3;
-            model.LabelMainPGKey += model.hfYu4;
-            model.LabelMainPGKey += model.hfYu5;
             model.LabelMainPGKey += model.hfYu6;
+            model.LabelMainPGKey += model.hfYu5;
+            model.LabelMainPGKey += model.hfYu4;
+            model.LabelMainPGKey += model.hfYu3;
+            model.LabelMainPGKey += model.hfYu2;
+            model.LabelMainPGKey += model.hfYu1;
+            
 
             if (model.LabelMainPGKey.Contains("2") || model.LabelMainPGKey.Contains("4"))
                 model.IsAction = "1";
 
-            detailPGKeyStr = GetNotAction(model.hfYu1, ref isActionStr);
-            model.LabelDetailPGKey += detailPGKeyStr;
-
-            detailPGKeyStr = GetNotAction(model.hfYu2, ref isActionStr);
-            model.LabelDetailPGKey += detailPGKeyStr;
-
-            detailPGKeyStr = GetNotAction(model.hfYu3, ref isActionStr);
-            model.LabelDetailPGKey += detailPGKeyStr;
-
-            detailPGKeyStr = GetNotAction(model.hfYu4, ref isActionStr);
+            detailPGKeyStr = GetNotAction(model.hfYu6, ref isActionStr);
             model.LabelDetailPGKey += detailPGKeyStr;
 
             detailPGKeyStr = GetNotAction(model.hfYu5, ref isActionStr);
             model.LabelDetailPGKey += detailPGKeyStr;
 
-            detailPGKeyStr = GetNotAction(model.hfYu6, ref isActionStr);
+            detailPGKeyStr = GetNotAction(model.hfYu4, ref isActionStr);
+            model.LabelDetailPGKey += detailPGKeyStr;
+
+            detailPGKeyStr = GetNotAction(model.hfYu3, ref isActionStr);
+            model.LabelDetailPGKey += detailPGKeyStr;
+
+            detailPGKeyStr = GetNotAction(model.hfYu2, ref isActionStr);
+            model.LabelDetailPGKey += detailPGKeyStr;
+
+            detailPGKeyStr = GetNotAction(model.hfYu1, ref isActionStr);
             model.LabelDetailPGKey += detailPGKeyStr;
         }
 
@@ -81,7 +82,7 @@ namespace FL.Helper
         /// </summary>
         /// <param name="strKey"></param>
         /// <returns></returns>
-        public static string GetPG(string strKey)
+        public static string GetPG(string strKey, ref string PGPlate)
         {
             string result = string.Empty;
             strKey = strKey.Replace('2', '1').Replace('4', '3');
@@ -253,6 +254,84 @@ namespace FL.Helper
                 result = "水地比";
 
             #endregion
+
+            return result;
+        }
+
+        /// <summary>
+        /// 取得卦的納甲
+        /// </summary>
+        /// <param name="strKey"></param>
+        /// <returns></returns>
+        public static string GetPGNG(string strKey)
+        {
+            string result = string.Empty;
+
+            if (!string.IsNullOrEmpty(strKey))
+            {
+                strKey = strKey.Replace('2', '1').Replace('4', '3');
+                #region 上卦
+                string topPGStr = strKey.Substring(0, 3);
+                switch (topPGStr)
+                {
+                    case "111":
+                        result += "子寅辰";
+                        break;
+                    case "311":
+                        result += "巳卯丑";
+                        break;
+                    case "131":
+                        result += "卯丑亥";
+                        break;
+                    case "331":
+                        result += "子寅辰";
+                        break;
+                    case "113":
+                        result += "丑亥酉";
+                        break;
+                    case "313":
+                        result += "寅辰午";
+                        break;
+                    case "133":
+                        result += "辰午申";
+                        break;
+                    case "333":
+                        result += "未巳卯";
+                        break;
+                }
+                #endregion
+
+                #region 下卦
+                string bottomPGStr = strKey.Substring(3, 3);
+                switch (bottomPGStr)
+                {
+                    case "111":
+                        result += "午申戌";
+                        break;
+                    case "311":
+                        result += "亥酉未";
+                        break;
+                    case "131":
+                        result += "酉未巳";
+                        break;
+                    case "331":
+                        result += "午申戌";
+                        break;
+                    case "113":
+                        result += "未巳卯";
+                        break;
+                    case "313":
+                        result += "申酉戌";
+                        break;
+                    case "133":
+                        result += "戌子寅";
+                        break;
+                    case "333":
+                        result += "丑亥酉";
+                        break;
+                }
+                #endregion
+            }
 
             return result;
         }
