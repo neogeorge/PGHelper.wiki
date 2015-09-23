@@ -80,9 +80,11 @@ namespace FL.Helper
         /// <summary>
         /// 取得64卦爻數
         /// </summary>
-        /// <param name="strKey"></param>
+        /// <param name="strKey"></param>]
+        /// <param name="PGPlate"></param>
+        /// <param name="ShiYing"></param>
         /// <returns></returns>
-        public static string GetPG(string strKey, ref string PGPlate)
+        public static string GetPG(string strKey, ref string PGPlate, ref string PGPlateNum)
         {
             string result = string.Empty;
             strKey = strKey.Replace('2', '1').Replace('4', '3');
@@ -90,21 +92,45 @@ namespace FL.Helper
             #region 乾宮
 
             if (strKey == "111111")
+            {
+                PGPlateNum = "8";
                 result = "乾為天";
+            }
             else if (strKey == "111113")
+            {
+                PGPlateNum = "1";
                 result = "天風姤";
+            }
             else if (strKey == "111133")
+            {
+                PGPlateNum = "2";
                 result = "天山遯";
+            }
             else if (strKey == "111333")
+            {
+                PGPlateNum = "3";
                 result = "天地否";
+            }
             else if (strKey == "113333")
+            {
+                PGPlateNum = "4";
                 result = "風地觀";
+            }
             else if (strKey == "133333")
+            {
+                PGPlateNum = "5";
                 result = "山地剝";
+            }
             else if (strKey == "131333")
+            {
+                PGPlateNum = "6";
                 result = "火地晉";
+            }
             else if (strKey == "131111")
+            {
+                PGPlateNum = "7";
                 result = "火天大有";
+            }
 
             if (!string.IsNullOrEmpty(result))
             {
@@ -117,21 +143,45 @@ namespace FL.Helper
             #region 兌宮
 
             if (strKey == "311311")
+            {
+                PGPlateNum = "8";
                 result = "兌為澤";
+            }
             else if (strKey == "311313")
+            {
+                PGPlateNum = "1";
                 result = "澤水困";
+            }
             else if (strKey == "311333")
+            {
+                PGPlateNum = "2";
                 result = "澤地萃";
+            }
             else if (strKey == "311133")
+            {
+                PGPlateNum = "3";
                 result = "澤山小過";
+            }
             else if (strKey == "313133")
+            {
+                PGPlateNum = "4";
                 result = "水山蹇";
+            }
             else if (strKey == "333133")
+            {
+                PGPlateNum = "5";
                 result = "地山謙";
+            }
             else if (strKey == "331133")
+            {
+                PGPlateNum = "6";
                 result = "雷山小過";
+            }
             else if (strKey == "331311")
+            {
+                PGPlateNum = "7";
                 result = "雷澤歸妹";
+            }
 
             if (!string.IsNullOrEmpty(result))
             {
@@ -144,21 +194,45 @@ namespace FL.Helper
             #region 離宮
 
             if (strKey == "131131")
+            {
+                PGPlateNum = "8";
                 result = "離為火";
+            }
             else if (strKey == "131133")
+            {
+                PGPlateNum = "1";
                 result = "火山旅";
+            }
             else if (strKey == "131113")
+            {
+                PGPlateNum = "2";
                 result = "火風鼎";
+            }
             else if (strKey == "131313")
+            {
+                PGPlateNum = "3";
                 result = "火水未濟";
+            }
             else if (strKey == "133313")
+            {
+                PGPlateNum = "4";
                 result = "山水蒙";
+            }
             else if (strKey == "113313")
+            {
+                PGPlateNum = "5";
                 result = "風水渙";
+            }
             else if (strKey == "111313")
+            {
+                PGPlateNum = "6";
                 result = "天水訟";
+            }
             else if (strKey == "111131")
+            {
+                PGPlateNum = "7";
                 result = "天火同人";
+            }
 
             if (!string.IsNullOrEmpty(result))
             {
@@ -171,21 +245,45 @@ namespace FL.Helper
             #region 震宮
 
             if (strKey == "331331")
+            {
+                PGPlateNum = "8";
                 result = "震為雷";
+            }
             else if (strKey == "331333")
+            {
+                PGPlateNum = "1";
                 result = "雷地豫";
+            }
             else if (strKey == "331313")
+            {
+                PGPlateNum = "2";
                 result = "雷水解";
+            }
             else if (strKey == "331113")
+            {
+                PGPlateNum = "3";
                 result = "雷風恆";
+            }
             else if (strKey == "333113")
+            {
+                PGPlateNum = "4";
                 result = "地風升";
+            }
             else if (strKey == "313113")
+            {
+                PGPlateNum = "5";
                 result = "水風井";
+            }
             else if (strKey == "311113")
+            {
+                PGPlateNum = "6";
                 result = "澤風大過";
+            }
             else if (strKey == "311331")
+            {
+                PGPlateNum = "7";
                 result = "澤雷隨";
+            }
 
             if (!string.IsNullOrEmpty(result))
             {
@@ -198,21 +296,45 @@ namespace FL.Helper
             #region 巽宮
 
             if (strKey == "113113")
+            {
+                PGPlateNum = "8";
                 result = "巽為風";
+            }
             else if (strKey == "113111")
+            {
+                PGPlateNum = "1";
                 result = "風天小畜";
+            }
             else if (strKey == "113131")
+            {
+                PGPlateNum = "2";
                 result = "風火家人";
+            }
             else if (strKey == "113331")
+            {
+                PGPlateNum = "3";
                 result = "風雷益";
+            }
             else if (strKey == "111331")
+            {
+                PGPlateNum = "4";
                 result = "天雷無妄";
+            }
             else if (strKey == "131331")
+            {
+                PGPlateNum = "5";
                 result = "火雷噬嗑";
+            }
             else if (strKey == "133331")
+            {
+                PGPlateNum = "6";
                 result = "山雷頤";
+            }
             else if (strKey == "133113")
+            {
+                PGPlateNum = "7";
                 result = "山風蠱";
+            }
 
             if (!string.IsNullOrEmpty(result))
             {
@@ -225,21 +347,45 @@ namespace FL.Helper
             #region 坎宮
 
             if (strKey == "313313")
+            {
+                PGPlateNum = "8";
                 result = "坎為水";
+            }
             else if (strKey == "313311")
+            {
+                PGPlateNum = "1";
                 result = "水澤節";
+            }
             else if (strKey == "313331")
+            {
+                PGPlateNum = "2";
                 result = "水雷屯";
+            }
             else if (strKey == "313131")
+            {
+                PGPlateNum = "3";
                 result = "水火未濟";
+            }
             else if (strKey == "311131")
+            {
+                PGPlateNum = "4";
                 result = "澤火革";
+            }
             else if (strKey == "331131")
+            {
+                PGPlateNum = "5";
                 result = "雷火豐";
+            }
             else if (strKey == "333131")
+            {
+                PGPlateNum = "6";
                 result = "地火明夷";
+            }
             else if (strKey == "333313")
+            {
+                PGPlateNum = "7";
                 result = "地水師";
+            }
 
             if (!string.IsNullOrEmpty(result))
             {
@@ -252,21 +398,45 @@ namespace FL.Helper
             #region 艮宮
 
             if (strKey == "133133")
+            {
+                PGPlateNum = "8";
                 result = "艮為山";
+            }
             else if (strKey == "133131")
+            {
+                PGPlateNum = "1";
                 result = "山火賁";
+            }
             else if (strKey == "133111")
+            {
+                PGPlateNum = "2";
                 result = "山天大畜";
+            }
             else if (strKey == "133311")
+            {
+                PGPlateNum = "3";
                 result = "山澤損";
+            }
             else if (strKey == "131311")
+            {
+                PGPlateNum = "4";
                 result = "火澤睽";
+            }
             else if (strKey == "111311")
+            {
+                PGPlateNum = "5";
                 result = "天澤履";
+            }
             else if (strKey == "113311")
+            {
+                PGPlateNum = "6";
                 result = "風澤中孚";
+            }
             else if (strKey == "113133")
+            {
+                PGPlateNum = "7";
                 result = "風山漸";
+            }
 
             if (!string.IsNullOrEmpty(result))
             {
@@ -279,21 +449,45 @@ namespace FL.Helper
             #region 坤宮
 
             if (strKey == "333333")
+            {
+                PGPlateNum = "8";
                 result = "坤為地";
+            }
             else if (strKey == "333331")
+            {
+                PGPlateNum = "1";
                 result = "地雷復";
+            }
             else if (strKey == "333311")
+            {
+                PGPlateNum = "2";
                 result = "地澤臨";
+            }
             else if (strKey == "333111")
+            {
+                PGPlateNum = "3";
                 result = "地天泰";
+            }
             else if (strKey == "331111")
+            {
+                PGPlateNum = "4";
                 result = "雷天大壯";
+            }
             else if (strKey == "311111")
+            {
+                PGPlateNum = "5";
                 result = "澤天夬";
+            }
             else if (strKey == "313111")
+            {
+                PGPlateNum = "6";
                 result = "水天需";
+            }
             else if (strKey == "313333")
+            {
+                PGPlateNum = "7";
                 result = "水地比";
+            }
 
             if (!string.IsNullOrEmpty(result))
             {
@@ -383,6 +577,53 @@ namespace FL.Helper
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// 取得卦的世應爻
+        /// </summary>
+        /// <param name="model"></param>
+        /// <param name="PGPlateNum"></param>
+        public static void GetShiYing(ref EightTextClass model, string PGPlateNum)
+        {
+            model.LabelShiYing1 = model.LabelShiYing2 = model.LabelShiYing3 = model.LabelShiYing4 =
+                model.LabelShiYing5 = model.LabelShiYing6 = string.Empty;
+
+            switch(PGPlateNum)
+            {
+                case "1":
+                    model.LabelShiYing1 = "世";
+                    model.LabelShiYing4 = "應";
+                    break;
+                case "2":
+                    model.LabelShiYing2 = "世";
+                    model.LabelShiYing5 = "應";
+                    break;
+                case "3":
+                    model.LabelShiYing3 = "世";
+                    model.LabelShiYing6 = "應";
+                    break;
+                case "4":
+                    model.LabelShiYing4 = "世";
+                    model.LabelShiYing1 = "應";
+                    break;
+                case "5":
+                    model.LabelShiYing5 = "世";
+                    model.LabelShiYing2 = "應";
+                    break;
+                case "6":
+                    model.LabelShiYing4 = "世";
+                    model.LabelShiYing1 = "應";
+                    break;
+                case "7":
+                    model.LabelShiYing3 = "世";
+                    model.LabelShiYing6 = "應";
+                    break;
+                case "8":
+                    model.LabelShiYing6 = "世";
+                    model.LabelShiYing3 = "應";
+                    break;
+            }
         }
 
         /// <summary>
@@ -625,6 +866,68 @@ namespace FL.Helper
             }
 
             model.PGKongWang = EightTextHelper.GetD(iKongWang1.ToString()) + "<br/>" + EightTextHelper.GetD(iKongWang2.ToString());
+        }
+
+        /// <summary>
+        ///  取得卦的六獸
+        /// </summary>
+        /// <param name="model"></param>
+        public static void GetLiuShou(ref EightTextClass model)
+        {
+            if (model.LabelE5 == "甲" || model.LabelE5 == "乙")
+            {
+                model.LabelMainLiuShou1 = "青";
+                model.LabelMainLiuShou2 = "朱";
+                model.LabelMainLiuShou3 = "勾";
+                model.LabelMainLiuShou4 = "呈";
+                model.LabelMainLiuShou5 = "白";
+                model.LabelMainLiuShou6 = "玄";
+            }
+            else if (model.LabelE5 == "丙" || model.LabelE5 == "丁")
+            {
+                model.LabelMainLiuShou1 = "朱";
+                model.LabelMainLiuShou2 = "勾";
+                model.LabelMainLiuShou3 = "呈";
+                model.LabelMainLiuShou4 = "白";
+                model.LabelMainLiuShou5 = "玄";
+                model.LabelMainLiuShou6 = "青";
+            }
+            else if (model.LabelE5 == "戊")
+            {
+                model.LabelMainLiuShou1 = "勾";
+                model.LabelMainLiuShou2 = "呈";
+                model.LabelMainLiuShou3 = "白";
+                model.LabelMainLiuShou4 = "玄";
+                model.LabelMainLiuShou5 = "青";
+                model.LabelMainLiuShou6 = "朱";
+            }
+            else if (model.LabelE5 == "己")
+            {
+                model.LabelMainLiuShou1 = "呈";
+                model.LabelMainLiuShou2 = "白";
+                model.LabelMainLiuShou3 = "玄";
+                model.LabelMainLiuShou4 = "青";
+                model.LabelMainLiuShou5 = "朱";
+                model.LabelMainLiuShou6 = "勾";
+            }
+            else if (model.LabelE5 == "庚" || model.LabelE5 == "辛")
+            {
+                model.LabelMainLiuShou1 = "白";
+                model.LabelMainLiuShou2 = "玄";
+                model.LabelMainLiuShou3 = "青";
+                model.LabelMainLiuShou4 = "朱";
+                model.LabelMainLiuShou5 = "勾";
+                model.LabelMainLiuShou6 = "呈";
+            }
+            else if (model.LabelE5 == "壬" || model.LabelE5 == "癸")
+            {
+                model.LabelMainLiuShou1 = "玄";
+                model.LabelMainLiuShou2 = "青";
+                model.LabelMainLiuShou3 = "朱";
+                model.LabelMainLiuShou4 = "勾";
+                model.LabelMainLiuShou5 = "呈";
+                model.LabelMainLiuShou6 = "白";
+            }
         }
     }
 }
