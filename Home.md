@@ -106,6 +106,12 @@ namespace FL.Helper
             else if (strKey == "131111")
                 result = "火天大有";
 
+            if (!string.IsNullOrEmpty(result))
+            {
+                PGPlate = "乾";
+                return result;
+            }
+
             #endregion
 
             #region 兌宮
@@ -126,6 +132,12 @@ namespace FL.Helper
                 result = "雷山小過";
             else if (strKey == "331311")
                 result = "雷澤歸妹";
+
+            if (!string.IsNullOrEmpty(result))
+            {
+                PGPlate = "兌";
+                return result;
+            }
 
             #endregion
 
@@ -148,6 +160,12 @@ namespace FL.Helper
             else if (strKey == "111131")
                 result = "天火同人";
 
+            if (!string.IsNullOrEmpty(result))
+            {
+                PGPlate = "離";
+                return result;
+            }
+
             #endregion
 
             #region 震宮
@@ -168,6 +186,12 @@ namespace FL.Helper
                 result = "澤風大過";
             else if (strKey == "311331")
                 result = "澤雷隨";
+
+            if (!string.IsNullOrEmpty(result))
+            {
+                PGPlate = "震";
+                return result;
+            }
 
             #endregion
 
@@ -190,6 +214,12 @@ namespace FL.Helper
             else if (strKey == "133113")
                 result = "山風蠱";
 
+            if (!string.IsNullOrEmpty(result))
+            {
+                PGPlate = "巽";
+                return result;
+            }
+
             #endregion
 
             #region 坎宮
@@ -210,6 +240,12 @@ namespace FL.Helper
                 result = "地火明夷";
             else if (strKey == "333313")
                 result = "地水師";
+
+            if (!string.IsNullOrEmpty(result))
+            {
+                PGPlate = "坎";
+                return result;
+            }
 
             #endregion
 
@@ -232,6 +268,12 @@ namespace FL.Helper
             else if (strKey == "113133")
                 result = "風山漸";
 
+            if (!string.IsNullOrEmpty(result))
+            {
+                PGPlate = "艮";
+                return result;
+            }
+
             #endregion
 
             #region 坤宮
@@ -253,6 +295,12 @@ namespace FL.Helper
             else if (strKey == "313333")
                 result = "水地比";
 
+            if (!string.IsNullOrEmpty(result))
+            {
+                PGPlate = "坤";
+                return result;
+            }
+
             #endregion
 
             return result;
@@ -270,70 +318,313 @@ namespace FL.Helper
             if (!string.IsNullOrEmpty(strKey))
             {
                 strKey = strKey.Replace('2', '1').Replace('4', '3');
+
                 #region 上卦
                 string topPGStr = strKey.Substring(0, 3);
                 switch (topPGStr)
                 {
                     case "111":
-                        result += "子寅辰";
+                        result += "戌申午";
                         break;
                     case "311":
-                        result += "巳卯丑";
+                        result += "未酉亥";
                         break;
                     case "131":
-                        result += "卯丑亥";
+                        result += "巳未酉";
                         break;
                     case "331":
-                        result += "子寅辰";
+                        result += "戌申午";
                         break;
                     case "113":
-                        result += "丑亥酉";
+                        result += "卯巳未";
                         break;
                     case "313":
-                        result += "寅辰午";
+                        result += "子戌申";
                         break;
                     case "133":
-                        result += "辰午申";
+                        result += "寅子戌";
                         break;
                     case "333":
-                        result += "未巳卯";
+                        result += "酉亥丑";
                         break;
                 }
                 #endregion
 
                 #region 下卦
-                string bottomPGStr = strKey.Substring(3, 3);
+                string bottomPGStr = strKey.Substring(3, 3); 
                 switch (bottomPGStr)
                 {
                     case "111":
-                        result += "午申戌";
+                        result += "辰寅子";
                         break;
                     case "311":
-                        result += "亥酉未";
+                        result += "丑卯巳";
                         break;
                     case "131":
-                        result += "酉未巳";
+                        result += "亥丑卯";
                         break;
                     case "331":
-                        result += "午申戌";
+                        result += "辰寅子";
                         break;
                     case "113":
-                        result += "未巳卯";
+                        result += "酉亥丑";
                         break;
                     case "313":
-                        result += "申戌子";
+                        result += "午辰寅";
                         break;
                     case "133":
-                        result += "戌子寅";
+                        result += "申午辰";
                         break;
                     case "333":
-                        result += "丑亥酉";
+                        result += "卯巳未";
                         break;
                 }
                 #endregion
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// 取得卦的六親
+        /// </summary>
+        /// <param name="model"></param>
+        public static void GetLiuQin(ref EightTextClass model)
+        {
+            #region 本卦
+            model.LabelMainLiuQin1 = GetLiuQinStr(model.PGPlate, model.LabelMainNG1);
+            model.LabelMainLiuQin2 = GetLiuQinStr(model.PGPlate, model.LabelMainNG2);
+            model.LabelMainLiuQin3 = GetLiuQinStr(model.PGPlate, model.LabelMainNG3);
+            model.LabelMainLiuQin4 = GetLiuQinStr(model.PGPlate, model.LabelMainNG4);
+            model.LabelMainLiuQin5 = GetLiuQinStr(model.PGPlate, model.LabelMainNG5);
+            model.LabelMainLiuQin6 = GetLiuQinStr(model.PGPlate, model.LabelMainNG6);
+            #endregion
+
+            #region 化卦
+            model.LabelDetailLiuQin1 = model.LabelDetailLiuQin2 = model.LabelDetailLiuQin3 = model.LabelDetailLiuQin4 =
+                model.LabelDetailLiuQin5 = model.LabelDetailLiuQin6 = string.Empty;
+
+            if (model.hfYu1 == "2" || model.hfYu1 == "4")
+                model.LabelDetailLiuQin1 = GetLiuQinStr(model.PGPlate, model.LabelDetailNG1);
+
+            if (model.hfYu2 == "2" || model.hfYu2 == "4")
+                model.LabelDetailLiuQin2 = GetLiuQinStr(model.PGPlate, model.LabelDetailNG2);
+
+            if (model.hfYu3 == "2" || model.hfYu3 == "4")
+                model.LabelDetailLiuQin3 = GetLiuQinStr(model.PGPlate, model.LabelDetailNG3);
+
+            if (model.hfYu4 == "2" || model.hfYu4 == "4")
+                model.LabelDetailLiuQin4 = GetLiuQinStr(model.PGPlate, model.LabelDetailNG4);
+
+            if (model.hfYu5 == "2" || model.hfYu5 == "4")
+                model.LabelDetailLiuQin5 = GetLiuQinStr(model.PGPlate, model.LabelDetailNG5);
+
+            if (model.hfYu6 == "2" || model.hfYu6 == "4")
+                model.LabelDetailLiuQin6 = GetLiuQinStr(model.PGPlate, model.LabelDetailNG6);
+            #endregion
+        }
+
+        /// <summary>
+        /// 取得卦的六親文字
+        /// </summary>
+        /// <param name="pgPlateStr">宮位</param>
+        /// <param name="ngStr">納甲</param>
+        /// <returns></returns>
+        public static string GetLiuQinStr(string pgPlateStr, string ngStr)
+        {
+            string result = string.Empty;
+
+            if (pgPlateStr == "乾" || pgPlateStr == "兌")
+            {
+                #region 乾&兌
+                if (ngStr == "子" || ngStr == "亥")
+                    result = "孫";
+                else if (ngStr == "辰" || ngStr == "戌" || ngStr == "丑" || ngStr == "未")
+                    result = "父";
+                else if (ngStr == "寅" || ngStr == "卯")
+                    result = "財";
+                else if (ngStr == "巳" || ngStr == "午")
+                    result = "官";
+                else if (ngStr == "申" || ngStr == "酉")
+                    result = "兄";
+
+                return result;
+                #endregion
+            }
+            else if (pgPlateStr == "艮" || pgPlateStr == "坤")
+            {
+                #region 艮&坤
+                if (ngStr == "子" || ngStr == "亥")
+                    result = "財";
+                else if (ngStr == "辰" || ngStr == "戌" || ngStr == "丑" || ngStr == "未")
+                    result = "兄";
+                else if (ngStr == "寅" || ngStr == "卯")
+                    result = "官";
+                else if (ngStr == "巳" || ngStr == "午")
+                    result = "父";
+                else if (ngStr == "申" || ngStr == "酉")
+                    result = "孫";
+
+                return result;
+                #endregion
+            }
+            else if (pgPlateStr == "震" || pgPlateStr == "巽")
+            {
+                #region 震&巽
+                if (ngStr == "子" || ngStr == "亥")
+                    result = "父";
+                else if (ngStr == "辰" || ngStr == "戌" || ngStr == "丑" || ngStr == "未")
+                    result = "財";
+                else if (ngStr == "寅" || ngStr == "卯")
+                    result = "兄";
+                else if (ngStr == "巳" || ngStr == "午")
+                    result = "孫";
+                else if (ngStr == "申" || ngStr == "酉")
+                    result = "官";
+
+                return result;
+                #endregion
+            }
+            else if (pgPlateStr == "離")
+            {
+                #region 離
+                if (ngStr == "子" || ngStr == "亥")
+                    result = "官";
+                else if (ngStr == "辰" || ngStr == "戌" || ngStr == "丑" || ngStr == "未")
+                    result = "孫";
+                else if (ngStr == "寅" || ngStr == "卯")
+                    result = "父";
+                else if (ngStr == "巳" || ngStr == "午")
+                    result = "兄";
+                else if (ngStr == "申" || ngStr == "酉")
+                    result = "財";
+
+                return result;
+                #endregion
+            }
+            else if (pgPlateStr == "坎")
+            {
+                #region 坎
+                if (ngStr == "子" || ngStr == "亥")
+                    result = "兄";
+                else if (ngStr == "辰" || ngStr == "戌" || ngStr == "丑" || ngStr == "未")
+                    result = "官";
+                else if (ngStr == "寅" || ngStr == "卯")
+                    result = "孫";
+                else if (ngStr == "巳" || ngStr == "午")
+                    result = "財";
+                else if (ngStr == "申" || ngStr == "酉")
+                    result = "父";
+
+                return result;
+                #endregion
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// 取得旺相
+        /// </summary>
+        /// <param name="str">月支</param>
+        /// <returns></returns>
+        public static string GetWangXiang(string str)
+        {
+            string result = string.Empty;
+
+            if (str == "子" || str == "亥")
+                result = "水<br/>木";
+            else if (str == "辰" || str == "戌" || str == "丑" || str == "未")
+                result = "土<br/>金";
+            else if (str == "寅" || str == "卯")
+                result = "木<br/>火";
+            else if (str == "午" || str == "巳")
+                result = "火<br/>土";
+            else if (str == "申" || str == "酉")
+                result = "金<br/>水";
+
+            return result;
+        }
+
+        /// <summary>
+        /// 取得月破日沖
+        /// </summary>
+        /// <param name="str">月支/日支</param>
+        /// <returns></returns>
+        public static string GetChong(string str)
+        {
+            string result = string.Empty;
+
+            switch(str)
+            {
+                case "子":
+                    result = "午";
+                    break;
+                case "丑":
+                    result = "未";
+                    break;
+                case "寅":
+                    result = "申";
+                    break;
+                case "卯":
+                    result = "酉";
+                    break;
+                case "辰":
+                    result = "戌";
+                    break;
+                case "巳":
+                    result = "亥";
+                    break;
+                case "午":
+                    result = "子";
+                    break;
+                case "未":
+                    result = "丑";
+                    break;
+                case "申":
+                    result = "寅";
+                    break;
+                case "酉":
+                    result = "卯";
+                    break;
+                case "戌":
+                    result = "辰";
+                    break;
+                case "亥":
+                    result = "巳";
+                    break;
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// 取得空亡
+        /// </summary>
+        /// <param name="model"></param>
+        public static void GetKongWang(ref EightTextClass model)
+        {
+            int iT = EightTextHelper.GetTNum(model.LabelE5);
+            int iD = EightTextHelper.GetDNum(model.LabelE6);
+            int iKongWang1 = 0, iKongWang2 = 0;
+
+            for (int i = 1; i <= 12; i++)
+            {
+                if (iD > 12)
+                    iD = 1;
+
+                if (iT == 10)
+                {
+                    iKongWang1 = iD + 1;
+                    iKongWang2 = iD + 2;
+                    break;
+                }
+
+                iT++;
+                iD++;
+            }
+
+            model.PGKongWang = EightTextHelper.GetD(iKongWang1.ToString()) + "<br/>" + EightTextHelper.GetD(iKongWang2.ToString());
         }
     }
 }
